@@ -1,3 +1,5 @@
+'use client'
+
 import { Hero } from "./Hero"
 import { CtaForm } from "./CtaForm"
 import { useSetRecoilState } from "recoil"

@@ -31,13 +31,13 @@ export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tok
             mint : mintKeypair.publicKey,
             name: tokenName,
             symbol: tokenSymbol,
-            uri: `https://crypto.ritikboradev.com/api/v1/metadata/${mintKeypair.publicKey}`,
+            uri: `${process.env.NEXT_PUBLIC_APP_URL}/api/v1/metadata/${mintKeypair.publicKey}`,
             image: tokenImageUrl,
             additionalMetadata: []
         };
 
 
-        await axios.post(`https://crypto.ritikboradev.com/api/v1/metadata` , metadata);
+        await axios.post(`/api/v1/metadata` , metadata);
 
     
         

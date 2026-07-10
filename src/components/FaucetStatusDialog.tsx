@@ -1,3 +1,5 @@
+'use client'
+
 import { Dialog, DialogContent } from "./ui/dialog"
 import { CheckCircle, Loader2, XCircle } from "lucide-react"
 import { Button } from "./ui/button"

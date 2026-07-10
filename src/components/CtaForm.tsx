@@ -1,3 +1,5 @@
+'use client'
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { ActiveTabAtom} from "@/recoil/Atoms";
 import { useRecoilState } from "recoil";
