@@ -4,11 +4,11 @@ import { Metadata } from "@/lib/models/Metadata";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: Promise<{ mint: string }> }
+  { params }: { params: { mint: string } }
 ) {
   await connectDb();
 
-  const { mint } = await params;
+  const { mint } = params;
   const response = await Metadata.findOne({ mint });
 
   if (!response) {
