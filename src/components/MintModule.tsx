@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from "react"
+import { motion } from "framer-motion"
 import { useWallet } from "@solana/wallet-adapter-react"
 import { useWalletModal } from "@solana/wallet-adapter-react-ui"
 import { useRecoilState, useSetRecoilState } from "recoil"
@@ -145,8 +146,14 @@ export const MintModule = () => {
             </TabButton>
           </div>
 
-          {isTokenTab ? (
-            <div className="flex flex-col gap-4">
+          <div className="grid">
+            <motion.div
+              animate={{ opacity: isTokenTab ? 1 : 0, x: isTokenTab ? 0 : -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              style={{ gridArea: "1 / 1" }}
+              aria-hidden={!isTokenTab}
+              className={`flex flex-col gap-4 ${isTokenTab ? "" : "pointer-events-none"}`}
+            >
               <div className="flex flex-wrap gap-4">
                 <Field label="Token name" className="min-w-[150px] flex-1">
                   <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Forge Coin" className={inputClass} />
@@ -230,9 +237,14 @@ export const MintModule = () => {
               <div className="text-center text-[12.5px] text-tf-dim">
                 {connected ? "Signs one transaction on Solana Devnet." : "Wallet required to sign the mint transaction."}
               </div>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-4">
+            </motion.div>
+            <motion.div
+              animate={{ opacity: isTokenTab ? 0 : 1, x: isTokenTab ? 8 : 0 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              style={{ gridArea: "1 / 1" }}
+              aria-hidden={isTokenTab}
+              className={`flex flex-col gap-4 ${isTokenTab ? "pointer-events-none" : ""}`}
+            >
               <div className="flex items-center gap-3 rounded-xl border border-tf-warn/30 bg-tf-warn/[0.08] p-3.5">
                 <span className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[10px] bg-tf-warn/[0.14] text-tf-warn">
                   <DropletIcon size={20} />
@@ -280,8 +292,8 @@ export const MintModule = () => {
                   <DropletIcon /> Request SOL
                 </span>
               </button>
-            </div>
-          )}
+            </motion.div>
+          </div>
         </Reveal>
 
         {/* live preview */}
@@ -361,15 +373,18 @@ const TabButton = ({
   <button
     type="button"
     onClick={onClick}
-    className={`inline-flex flex-1 items-center justify-center gap-2 rounded-[9px] border-none px-2.5 py-[11px] text-sm font-semibold transition-all ${
-      active
-        ? tone === "accent"
-          ? "bg-tf-accent text-tf-on glow-accent"
-          : "bg-tf-warn text-tf-on glow-warn"
-        : "bg-transparent text-tf-muted"
-    }`}
+    className="relative inline-flex flex-1 items-center justify-center gap-2 rounded-[9px] border-none px-2.5 py-[11px] text-sm font-semibold"
   >
-    {children}
+    {active && (
+      <motion.span
+        layoutId="mint-tab-pill"
+        transition={{ type: "spring", stiffness: 500, damping: 34 }}
+        className={`absolute inset-0 rounded-[9px] ${tone === "accent" ? "bg-tf-accent glow-accent" : "bg-tf-warn glow-warn"}`}
+      />
+    )}
+    <span className={`relative z-10 inline-flex items-center gap-2 transition-colors ${active ? "text-tf-on" : "text-tf-muted"}`}>
+      {children}
+    </span>
   </button>
 )
 

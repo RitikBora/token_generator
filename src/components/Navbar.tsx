@@ -2,10 +2,23 @@
 
 import { useWallet } from "@solana/wallet-adapter-react"
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui"
+import { useSetRecoilState } from "recoil"
+import { ActiveTabAtom } from "@/recoil/Atoms"
 import { Logo } from "./Logo"
 
 export const NavBar = () => {
   const { connected } = useWallet()
+  const setActiveTab = useSetRecoilState(ActiveTabAtom)
+
+  const goToMint = () => {
+    setActiveTab("token")
+    document.getElementById("mint")?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  const goToFaucet = () => {
+    setActiveTab("faucet")
+    document.getElementById("mint")?.scrollIntoView({ behavior: "smooth" })
+  }
 
   return (
     <nav className="sticky top-0 z-[60] border-b border-tf-border bg-tf-bg/70 backdrop-blur-xl">
@@ -18,8 +31,8 @@ export const NavBar = () => {
         <div className="hidden items-center gap-7 text-[14.5px] text-tf-muted md:flex">
           <a href="#how" className="text-tf-muted transition-colors hover:text-tf-accent-hi">How it works</a>
           <a href="#features" className="text-tf-muted transition-colors hover:text-tf-accent-hi">Features</a>
-          <a href="#mint" className="text-tf-muted transition-colors hover:text-tf-accent-hi">Mint</a>
-          <a href="#faucet" className="text-tf-muted transition-colors hover:text-tf-accent-hi">Faucet</a>
+          <button type="button" onClick={goToMint} className="text-tf-muted transition-colors hover:text-tf-accent-hi">Mint</button>
+          <button type="button" onClick={goToFaucet} className="text-tf-muted transition-colors hover:text-tf-accent-hi">Faucet</button>
         </div>
 
         <div className={connected ? "wallet-connected" : undefined}>
