@@ -125,7 +125,7 @@ export const MintModule = () => {
   const previewSupply = supply ? Number(supply).toLocaleString("en-US") : "0"
   const activeSwatch = swatchIndex >= 0 ? SWATCHES[swatchIndex] : null
   const previewGlyph = activeSwatch ? activeSwatch.glyph : symbol.trim() ? symbol.trim()[0].toUpperCase() : "✦"
-  const previewColor = activeSwatch ? activeSwatch.color : "#fff"
+  const previewColor = activeSwatch ? "#1A1626" : "#fff"
 
   return (
     <section id="mint" className="mx-auto max-w-[1160px] px-4 py-[clamp(20px,4vw,40px)] pb-[clamp(48px,7vw,84px)] sm:px-6">
@@ -305,7 +305,10 @@ export const MintModule = () => {
 
           <div className="flex flex-1 flex-col items-center justify-center gap-[18px] py-[22px]">
             <div className="relative grid h-[150px] w-[150px] place-items-center">
-              <div className="absolute h-[78%] w-[78%] rounded-full blur-[14px]" style={{ background: "radial-gradient(circle,rgba(255,62,165,.4),transparent 66%)" }} />
+              <div
+                className="absolute h-[78%] w-[78%] rounded-full blur-[14px]"
+                style={{ background: `radial-gradient(circle,${activeSwatch ? `${activeSwatch.color}66` : "rgba(255,62,165,.4)"},transparent 66%)` }}
+              />
               <svg viewBox="0 0 200 200" className="relative h-full w-full" style={{ filter: "drop-shadow(0 10px 20px rgba(0,0,0,.5))" }}>
                 <defs>
                   <linearGradient id="rimPreview" x1="0" y1="0" x2="1" y2="1">
@@ -320,7 +323,11 @@ export const MintModule = () => {
                     <stop offset="1" stopColor="#5B1743" />
                   </radialGradient>
                 </defs>
-                <polygon points="100,10 143,21.5 178.5,56.5 190,100 178.5,143 143,178.5 100,190 57,178.5 21.5,143 10,100 21.5,56.5 57,21.5" fill="url(#rimPreview)" />
+                <polygon
+                  points="100,10 143,21.5 178.5,56.5 190,100 178.5,143 143,178.5 100,190 57,178.5 21.5,143 10,100 21.5,56.5 57,21.5"
+                  fill={activeSwatch ? activeSwatch.color : "url(#rimPreview)"}
+                  style={activeSwatch ? { filter: "brightness(0.6)" } : undefined}
+                />
                 <circle cx="100" cy="100" r="70" style={{ fill: activeSwatch ? activeSwatch.color : "url(#facePreview)" }} />
                 <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(255,255,255,.3)" strokeWidth="1.5" />
                 <circle cx="100" cy="100" r="60" fill="none" stroke="rgba(0,0,0,.25)" strokeWidth="1" />
@@ -342,7 +349,7 @@ export const MintModule = () => {
             </div>
             <div className="text-center">
               <div className="text-[22px] font-bold tracking-tight">{previewName}</div>
-              <div className="mt-1 font-mono text-sm text-tf-accent-hi">${previewSymbol}</div>
+              <div className="mt-1 font-mono text-sm text-tf-accent-hi">{symbol.trim() ? previewSymbol : `$${previewSymbol}`}</div>
             </div>
             <div className="flex flex-wrap justify-center gap-2.5">
               <Pill>supply {previewSupply}</Pill>
