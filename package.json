@@ -1,5 +1,5 @@
 {
-  "name": "token_generator",
+  "name": "tokenforge",
   "private": true,
   "version": "0.0.0",
   "scripts": {
