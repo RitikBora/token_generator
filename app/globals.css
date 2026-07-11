@@ -1,6 +1,328 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --tf-bg: #12081a;
+  --tf-surface: #1e1030;
+  --tf-surface-2: #2a1745;
+  --tf-surface-3: #38205c;
+  --tf-accent: #ff3ea5;
+  --tf-accent-hi: #ff6fbf;
+  --tf-accent-lo: #d91e85;
+  --tf-secondary: #00f0c0;
+  --tf-secondary-hi: #4cffda;
+  --tf-secondary-lo: #00c29b;
+  --tf-warn: #ffe14d;
+  --tf-warn-lo: #e6c42b;
+  --tf-danger: #ff4d6d;
+  --tf-text: #f5ecff;
+  --tf-muted: #b49ad6;
+  --tf-dim: #7a63a0;
+  --tf-on: #12081a;
+  --tf-border: #3a2557;
+  --tf-border-strong: #533a78;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glow-accent: 0 0 0 1px rgba(255, 62, 165, 0.4), 0 0 26px rgba(255, 62, 165, 0.45);
+  --glow-accent-sm: 0 0 16px rgba(255, 62, 165, 0.35);
+  --glow-secondary: 0 0 0 1px rgba(0, 240, 192, 0.4), 0 0 24px rgba(0, 240, 192, 0.4);
+  --glow-warn: 0 0 0 1px rgba(255, 225, 77, 0.4), 0 0 22px rgba(255, 225, 77, 0.4);
+  --shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: radial-gradient(1200px 700px at 82% -8%, rgba(255, 62, 165, 0.16), transparent 60%),
+    radial-gradient(1000px 620px at 8% 12%, rgba(0, 240, 192, 0.09), transparent 55%), var(--tf-bg);
+  color: var(--tf-text);
+  overflow-x: hidden;
+  font-family: var(--font-display), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(255, 62, 165, 0.35);
+  color: #fff;
+}
+
+@keyframes tf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes tf-spin-r {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes tf-shimmer {
+  0% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+@keyframes tf-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+@keyframes tf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes tf-engrave {
+  0% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  9% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.09);
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  34% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  44% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+  100% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+}
+@keyframes tf-recess {
+  0%,
+  44% {
+    opacity: 0.2;
+  }
+  9%,
+  34% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+/* Single beam traveling the whole row: each segment lights up in turn (travel
+   0.9s, pause 0.5s at the card, then hands off to the next segment) over a
+   shared 4.2s loop, so only one dot is ever moving at a time. */
+@keyframes tf-beam-seg-0 {
+  0% {
+    left: -12%;
+    opacity: 0;
+  }
+  4.29% {
+    opacity: 1;
+  }
+  17.14% {
+    opacity: 1;
+  }
+  21.43%,
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+@keyframes tf-beam-seg-1 {
+  0%,
+  33.33% {
+    left: -12%;
+    opacity: 0;
+  }
+  37.62% {
+    opacity: 1;
+  }
+  50.48% {
+    opacity: 1;
+  }
+  54.76%,
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+@keyframes tf-beam-seg-2 {
+  0%,
+  66.67% {
+    left: -12%;
+    opacity: 0;
+  }
+  70.95% {
+    opacity: 1;
+  }
+  83.81% {
+    opacity: 1;
+  }
+  88.1%,
+  100% {
+    left: 104%;
+    opacity: 0;
+  }
+}
+@keyframes tf-btnshine {
+  0% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+@keyframes tf-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes tf-spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-tf-float {
+  animation: tf-float 8s var(--ease) infinite;
+}
+.animate-tf-spin {
+  animation: tf-spin 40s linear infinite;
+}
+.animate-tf-spin-r {
+  animation: tf-spin-r 40s linear infinite;
+}
+.animate-tf-spin-slow {
+  animation: tf-spin-slow 30s linear infinite;
+}
+.animate-tf-glow-breathe {
+  animation: tf-glow-breathe 4s ease-in-out infinite;
+}
+.animate-tf-shimmer {
+  animation: tf-shimmer 5s ease-in-out infinite;
+}
+.animate-tf-recess {
+  animation: tf-recess 6s var(--ease) infinite;
+}
+.animate-tf-engrave {
+  animation: tf-engrave 6s var(--ease) infinite;
+}
+.animate-tf-blink {
+  animation: tf-blink 2.4s ease-in-out infinite;
+}
+.animate-tf-beam-seg-0 {
+  animation: tf-beam-seg-0 4.2s var(--ease) infinite;
+}
+.animate-tf-beam-seg-1 {
+  animation: tf-beam-seg-1 4.2s var(--ease) infinite;
+}
+.animate-tf-beam-seg-2 {
+  animation: tf-beam-seg-2 4.2s var(--ease) infinite;
+}
+
+.glow-accent {
+  box-shadow: var(--glow-accent);
+}
+.glow-secondary {
+  box-shadow: var(--glow-secondary);
+}
+.glow-warn {
+  box-shadow: var(--glow-warn);
+}
+.shadow-panel {
+  box-shadow: var(--shadow-panel);
+}
+
+.tf-btn-shine {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: tf-btnshine 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Wallet adapter button re-themed to match TokenForge */
+.wallet-adapter-button {
+  font-family: var(--font-display), system-ui, sans-serif !important;
+  background: var(--tf-accent) !important;
+  color: var(--tf-on) !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  box-shadow: var(--glow-accent);
+  transition: transform 0.18s var(--ease), background 0.18s var(--ease) !important;
+  height: auto !important;
+  padding: 11px 18px !important;
+}
+.wallet-adapter-button:not([disabled]):hover {
+  background: var(--tf-accent-hi) !important;
+  transform: translateY(-1px);
+}
+.wallet-connected .wallet-adapter-button {
+  background: rgba(0, 240, 192, 0.1) !important;
+  color: var(--tf-secondary) !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(0, 240, 192, 0.45) !important;
+}
+.wallet-adapter-modal,
+.wallet-adapter-modal-container * {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+.wallet-adapter-modal-wrapper {
+  background: var(--tf-surface) !important;
+  border: 1px solid var(--tf-border-strong);
+}
+.wallet-adapter-modal-title {
+  color: var(--tf-text) !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: var(--tf-surface-2) !important;
+  box-shadow: none !important;
+  color: var(--tf-text) !important;
+}
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background: var(--tf-surface-3) !important;
+}
+.wallet-adapter-modal-button-close {
+  background: var(--tf-surface-2) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

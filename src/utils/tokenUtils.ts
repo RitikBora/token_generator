@@ -10,10 +10,10 @@ import { createAssociatedTokenAccountInstruction, createInitializeMetadataPointe
 
 
 
-export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tokenInitialSupply ,publicKey , sendTransaction , signTransaction } : { tokenName : string , tokenSymbol : string , tokenImageUrl : string , tokenInitialSupply: string , publicKey : PublicKey | null , sendTransaction : any , signTransaction: any}) =>
+export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tokenInitialSupply , tokenDecimals , publicKey , sendTransaction , signTransaction } : { tokenName : string , tokenSymbol : string , tokenImageUrl : string , tokenInitialSupply: string , tokenDecimals: string , publicKey : PublicKey | null , sendTransaction : any , signTransaction: any}) =>
     {
         const connection = new Connection("https://api.devnet.solana.com");
-       
+        const decimals = Number(tokenDecimals) || 9;
 
         if(!publicKey || !signTransaction)
         {
@@ -69,7 +69,7 @@ export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tok
          
              createInitializeMintInstruction(
                 mintKeypair.publicKey,
-                9, // decimals
+                decimals,
                 publicKey, // mint authority
                 null, // freeze authority
                 TOKEN_2022_PROGRAM_ID
@@ -94,7 +94,7 @@ export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tok
             ),
 
              createMintToInstruction(
-                mintKeypair.publicKey , associatedToken , publicKey , Number(tokenInitialSupply) * (10 ** 9) , [] ,TOKEN_2022_PROGRAM_ID
+                mintKeypair.publicKey , associatedToken , publicKey , Number(tokenInitialSupply) * (10 ** decimals) , [] ,TOKEN_2022_PROGRAM_ID
             )
         );
 
@@ -108,7 +108,7 @@ export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tok
         
         await sendTransaction(transaction , connection );
 
-        return {success : true};
+        return {success : true, mintAddress: mintKeypair.publicKey.toBase58()};
 
         }catch(err)
         {

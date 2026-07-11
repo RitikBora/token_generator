@@ -1,30 +1,31 @@
 'use client'
 
-import { Hero } from "./Hero"
-import { CtaForm } from "./CtaForm"
 import { useSetRecoilState } from "recoil"
-import { ActiveTabAtom} from "@/recoil/Atoms"
+import { ActiveTabAtom } from "@/recoil/Atoms"
+import { Hero } from "./Hero"
+import { HowItWorks } from "./HowItWorks"
+import { Features } from "./Features"
+import { MintModule } from "./MintModule"
+import { FaucetStrip } from "./FaucetStrip"
+import { Footer } from "./Footer"
 
+export const HomePage = () => {
+  const setActiveTab = useSetRecoilState(ActiveTabAtom)
 
+  const scrollToGenerator = (activeTab: string) => {
+    setActiveTab(activeTab)
+    document.getElementById("mint")?.scrollIntoView({ behavior: "smooth" })
+  }
 
-export const HomePage = () =>
-{
-  
-    const setActiveTab = useSetRecoilState(ActiveTabAtom);
-    const scrollToGenerator = (activeTab : string) => {
-
-        setActiveTab(activeTab);
-        const element = document.getElementById('generator-section')
-        element?.scrollIntoView({ behavior: "smooth"})
-    }
-
-
-    return(
-        <div>
-            <div className="flex flex-col gap-32">
-                <Hero scrollToGenerator={scrollToGenerator}/>
-                <CtaForm/>
-            </div>
-        </div>
-    )
+  return (
+    <div>
+      <div id="top" />
+      <Hero scrollToGenerator={scrollToGenerator} />
+      <HowItWorks />
+      <Features />
+      <MintModule />
+      <FaucetStrip />
+      <Footer />
+    </div>
+  )
 }

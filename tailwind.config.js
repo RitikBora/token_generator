@@ -4,12 +4,37 @@ module.exports = {
     content: ["./app/**/*.{ts,tsx,js,jsx}", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+  			mono: ['var(--font-mono)', 'ui-monospace', 'monospace']
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			tf: {
+  				bg: '#12081A',
+  				surface: '#1E1030',
+  				'surface-2': '#2A1745',
+  				'surface-3': '#38205C',
+  				accent: '#FF3EA5',
+  				'accent-hi': '#FF6FBF',
+  				'accent-lo': '#D91E85',
+  				secondary: '#00F0C0',
+  				'secondary-hi': '#4CFFDA',
+  				'secondary-lo': '#00C29B',
+  				warn: '#FFE14D',
+  				'warn-lo': '#E6C42B',
+  				danger: '#FF4D6D',
+  				text: '#F5ECFF',
+  				muted: '#B49AD6',
+  				dim: '#7A63A0',
+  				on: '#12081A',
+  				border: '#3A2557',
+  				'border-strong': '#533A78'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

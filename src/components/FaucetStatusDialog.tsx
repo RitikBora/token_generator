@@ -1,58 +1,67 @@
 'use client'
 
+import { useRecoilState, useRecoilValue } from "recoil"
+import { AirdropStatusAtom, IsRequestingAirdropAtom, LastAirdropAmountAtom, StatusErrorMessageAtom } from "@/recoil/Atoms"
 import { Dialog, DialogContent } from "./ui/dialog"
-import { CheckCircle, Loader2, XCircle } from "lucide-react"
-import { Button } from "./ui/button"
-import { useRecoilState } from "recoil"
-import { AirdropStatusAtom, IsRequestingAirdropAtom } from "@/recoil/Atoms"
 
-export const FaucetStatusDialog = () =>
-{
-    const [isRequestingAirdrop , setIsRequestingAirdrop] = useRecoilState(IsRequestingAirdropAtom);
-    const [airdropStatus , setAirdropStatus] = useRecoilState(AirdropStatusAtom);
+export const FaucetStatusDialog = () => {
+  const [isRequestingAirdrop, setIsRequestingAirdrop] = useRecoilState(IsRequestingAirdropAtom)
+  const [airdropStatus, setAirdropStatus] = useRecoilState(AirdropStatusAtom)
+  const lastAmount = useRecoilValue(LastAirdropAmountAtom)
+  const errorMessage = useRecoilValue(StatusErrorMessageAtom)
 
-    return(
-    <Dialog open={isRequestingAirdrop} onOpenChange={() => {
-        setIsRequestingAirdrop(false)
-        setAirdropStatus('idle')
-      }}>
-        <DialogContent className="bg-blue-950 border border-blue-800 text-blue-100 sm:max-w-md">
-          <div className="text-center p-6">
-            {airdropStatus === 'loading' && (
-              <div className="space-y-4">
-                <Loader2 className="h-12 w-12 animate-spin mx-auto text-blue-400" />
-                <p className="text-lg font-semibold text-blue-300">Requesting Airdrop...</p>
-                <p className="text-sm text-blue-200">Please wait while we process your SOL airdrop request.</p>
-              </div>
-            )}
-            {airdropStatus === 'success' && (
-              <div className="space-y-4">
-                <CheckCircle className="h-12 w-12 mx-auto text-green-400" />
-                <p className="text-lg font-semibold text-green-300">Airdrop Successful!</p>
-                <p className="text-sm text-blue-200">Your SOL tokens have been sent to your wallet.</p>
-                <Button onClick={() => {
-                  setIsRequestingAirdrop(false)
-                  setAirdropStatus('idle')
-                }} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-                  Close
-                </Button>
-              </div>
-            )}
-            {airdropStatus === 'error' && (
-              <div className="space-y-4">
-                <XCircle className="h-12 w-12 mx-auto text-red-400" />
-                <p className="text-lg font-semibold text-red-300">Airdrop Request Failed</p>
-                <p className="text-sm text-blue-200">There was an error processing your airdrop request. Please try again.</p>
-                <Button onClick={() => {
-                  setIsRequestingAirdrop(false)
-                  setAirdropStatus('idle')
-                }} className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-                  Close
-                </Button>
-              </div>
-            )}
+  const close = () => {
+    setIsRequestingAirdrop(false)
+    setAirdropStatus("idle")
+  }
+
+  return (
+    <Dialog open={isRequestingAirdrop} onOpenChange={close}>
+      <DialogContent className="max-w-[400px] rounded-[18px] border border-tf-border-strong bg-tf-surface p-[30px_26px] text-center text-tf-text shadow-[0_12px_40px_rgba(0,0,0,.6),var(--glow-warn)]">
+        {airdropStatus === "loading" && (
+          <div>
+            <div className="mx-auto mb-5 h-[58px] w-[58px] animate-tf-spin-slow rounded-full border-[3px] border-tf-surface-3 border-t-tf-warn" style={{ animationDuration: ".8s" }} />
+            <div className="text-[19px] font-bold">Requesting SOL…</div>
+            <div className="mt-2 text-sm text-tf-muted">Confirming on Solana Devnet.</div>
           </div>
-        </DialogContent>
-      </Dialog>
-    )
+        )}
+
+        {airdropStatus === "success" && (
+          <div>
+            <div className="mx-auto mb-[18px] grid h-[58px] w-[58px] place-items-center rounded-full bg-tf-secondary/10 text-tf-secondary glow-secondary">
+              <svg width="30" height="30" viewBox="0 0 24 24" className="fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+            <div className="text-[21px] font-bold">+{lastAmount || "SOL"} SOL airdropped</div>
+            <div className="mt-2 text-[14.5px] text-tf-muted">Test SOL landed in your Devnet wallet. Ready to cover mint fees.</div>
+            <button
+              onClick={close}
+              className="mt-5 w-full rounded-[10px] bg-tf-warn py-3.5 text-[15px] font-bold text-tf-on glow-warn"
+            >
+              Nice
+            </button>
+          </div>
+        )}
+
+        {airdropStatus === "error" && (
+          <div>
+            <div className="mx-auto mb-[18px] grid h-[58px] w-[58px] place-items-center rounded-full bg-tf-danger/10 text-tf-danger" style={{ boxShadow: "0 0 0 1px rgba(255,77,109,.4),0 0 22px rgba(255,77,109,.35)" }}>
+              <svg width="30" height="30" viewBox="0 0 24 24" className="fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" />
+              </svg>
+            </div>
+            <div className="text-[21px] font-bold">Request failed</div>
+            <div className="mt-2 text-[14.5px] text-tf-muted">{errorMessage || "There was an error processing your airdrop request. Please try again."}</div>
+            <button
+              onClick={close}
+              className="mt-5 w-full rounded-[10px] border border-tf-border-strong bg-tf-surface-2 py-3.5 text-[15px] font-bold text-tf-text"
+            >
+              Got it
+            </button>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  )
 }

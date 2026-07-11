@@ -31,5 +31,20 @@ const AirdropStatusAtom = atom<"idle" | "loading" | "success" | "error">({
     default: "idle"
 })
 
+const TokenMintAddressAtom = atom({
+    key: "TokenMintAddressAtom",
+    default: ""
+})
 
-export {ActiveTabAtom , IsConnectionRequiredAtom , IsGeneratingTokenAtom , TokenGenerationStatusAtom , IsRequestingAirdropAtom , AirdropStatusAtom};
+const LastAirdropAmountAtom = atom({
+    key: "LastAirdropAmountAtom",
+    default: ""
+})
+
+const StatusErrorMessageAtom = atom({
+    key: "StatusErrorMessageAtom",
+    default: ""
+})
+
+
+export {ActiveTabAtom , IsConnectionRequiredAtom , IsGeneratingTokenAtom , TokenGenerationStatusAtom , IsRequestingAirdropAtom , AirdropStatusAtom , TokenMintAddressAtom , LastAirdropAmountAtom , StatusErrorMessageAtom};

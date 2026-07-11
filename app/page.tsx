@@ -5,7 +5,7 @@ import { TokenStatusDialog } from '@/components/TokenStatusDialog'
 
 export default function Page() {
   return (
-    <div className="w-full min-h-screen  bg-gradient-to-br from-black via-blue-950 to-blue-900">
+    <div className="min-h-screen w-full">
       <NavBar />
       <HomePage />
       <TokenStatusDialog />
