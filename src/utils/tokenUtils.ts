@@ -12,7 +12,7 @@ import { createAssociatedTokenAccountInstruction, createInitializeMetadataPointe
 
 export const createToken = async({ tokenName , tokenSymbol , tokenImageUrl , tokenInitialSupply , tokenDecimals , publicKey , sendTransaction , signTransaction } : { tokenName : string , tokenSymbol : string , tokenImageUrl : string , tokenInitialSupply: string , tokenDecimals: string , publicKey : PublicKey | null , sendTransaction : any , signTransaction: any}) =>
     {
-        const connection = new Connection("https://api.devnet.solana.com");
+        const connection = new Connection(`${window.location.origin}/api/v1/rpc`);
         const decimals = Number(tokenDecimals) || 9;
 
         if(!publicKey || !signTransaction)
