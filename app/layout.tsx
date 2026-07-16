@@ -20,9 +20,6 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   title: 'TokenForge',
-  icons: {
-    icon: '/vite.svg',
-  },
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
